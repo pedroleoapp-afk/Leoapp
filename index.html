@@ -12,7 +12,7 @@
    PICTURE: o formulário e a lista são a imagem; no relatório, o número grande do mês num campo amarelo.
    COLOUR and TYPE: azul-marinho Uniasselvi #1D1934 + amarelo #FFC629 sobre branco; Montserrat nos títulos, Inter no corpo.
    LAYOUT: abas no topo; formulário em uma coluna larga; lista em tabela que vira cartões no celular. */
-:root{color-scheme:light dark;--navy:#1D1934;--bg:light-dark(#ffffff,#110e20);--ink:light-dark(#1D1934,#f1effa);--mut:light-dark(#5d5a72,#aaa6c2);--line:light-dark(#e3e1ec,#2d2947);--soft:light-dark(#f5f4f9,#1D1934);--mint:#FFC629;--mintink:#1D1934;--field:#FFC629;--warn:light-dark(#b42318,#ff8a80);--gmud:light-dark(#e2701b,#ff9d52);--cham:light-dark(#8c7fd0,#b2a8ee);--fac:light-dark(#2f8f6b,#6fd3a9)}
+:root{color-scheme:light dark;--navy:#1D1934;--bg:light-dark(#ffffff,#110e20);--ink:light-dark(#1D1934,#f1effa);--mut:light-dark(#5d5a72,#aaa6c2);--line:light-dark(#e3e1ec,#2d2947);--soft:light-dark(#f5f4f9,#1D1934);--mint:#FFC629;--mintink:#1D1934;--field:#FFC629;--warn:light-dark(#b42318,#ff8a80);--gmud:light-dark(#e2701b,#ff9d52);--cham:light-dark(#8c7fd0,#b2a8ee);--fac:light-dark(#2f8f6b,#6fd3a9);--bot:light-dark(#1477a8,#62bde8);--atd:light-dark(#b8326f,#f07aae)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -25,7 +25,7 @@ header.band{padding-bottom:0;background:var(--navy);color:#fff}header .sub{color
 .tabs{display:flex;gap:4px;margin-top:24px}
 .tabs button{appearance:none;border:0;background:none;color:rgb(255 255 255/.75);font:600 16px Inter,sans-serif;padding:12px 18px;min-height:44px;cursor:pointer;border-radius:8px 8px 0 0}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 #FFC629}
-.panel[hidden]{display:none}
+.panel[hidden],.f[hidden]{display:none}
 form.card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
 .f{display:grid;gap:6px;align-content:start}.f.w2{grid-column:span 2}.f.w4{grid-column:1/-1}
 label,.lbl{font-size:13px;font-weight:600;color:var(--mut)}
@@ -50,8 +50,8 @@ td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:middle}
 td.n{font-family:Montserrat,sans-serif;font-weight:700;white-space:nowrap}
 td.d{white-space:nowrap}
 .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;white-space:nowrap}
-.pill.fin{background:#FFC629;color:#1D1934}.pill.gmud{border:1px solid var(--gmud);color:var(--gmud)}.pill.fac{border:1px solid var(--fac);color:var(--fac)}.pill.cham{border:1px solid var(--cham);color:var(--cham)}.pill.sem{color:var(--mut);font-weight:400}.pill.and{background:transparent;border:1px solid var(--ink)}
-.pill.o{background:var(--soft);border:1px solid var(--line)}
+.pill.fin{background:#FFC629;color:#1D1934}.pill.gmud{border:1px solid var(--gmud);color:var(--gmud)}.pill.bot{border:1px solid var(--bot);color:var(--bot)}.pill.atd{border:1px solid var(--atd);color:var(--atd)}.pill.fac{border:1px solid var(--fac);color:var(--fac)}.pill.cham{border:1px solid var(--cham);color:var(--cham)}.pill.sem{color:var(--mut);font-weight:400}.pill.and{background:transparent;border:1px solid var(--ink)}
+td .pill{white-space:normal;max-width:12em;line-height:1.3}.al{white-space:nowrap}.pill.o{background:var(--soft);border:1px solid var(--line)}
 .ops{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}td .ops{flex-wrap:nowrap}
 .empty{padding:40px 16px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
 .scroll{overflow-x:auto}.count{font-size:14px;color:var(--mut);margin:8px 0 0}
@@ -76,6 +76,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .tools{display:grid;gap:14px;margin-top:36px;padding:20px;border:1px solid var(--line);border-radius:14px}.tools .ops{justify-content:flex-start}.tools .sub{color:var(--mut)}
 .al{display:block;font-size:12px;font-weight:400;font-family:Inter,sans-serif;color:var(--mut)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+@media(min-width:801px){#boxAtend{grid-column:3/5}}
 @media(max-width:800px){form.card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f.w2{grid-column:1/-1}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){td .ops{flex-wrap:wrap}form.card{grid-template-columns:minmax(0,1fr)}.tabs button{flex:1}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px;font-family:Inter,sans-serif;font-weight:500}.stack td:empty{display:none}.ops{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.track i{transition:none}}
@@ -100,6 +101,8 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
     <div class="f"><label for="data">Data de início *</label><input id="data" type="date" required></div>
     <div class="f w2"><label for="aluno">Nome do aluno *</label><input id="aluno" required placeholder="Nome completo"></div>
     <div class="f"><label for="matricula">Matrícula *</label><input id="matricula" required inputmode="numeric" placeholder="Ex.: 1234567"></div>
+    <div class="f w2"><label for="email">E-mail do aluno</label><input id="email" type="email" inputmode="email" placeholder="Opcional"></div>
+    <div class="f w2"><label for="telefone">Telefone do aluno</label><input id="telefone" type="tel" inputmode="tel" placeholder="Opcional — (47) 99999-9999"></div>
     <div class="f w2"><span class="lbl">Origem *</span><div class="seg" id="origem">
       <label><input type="radio" name="origem" value="Loja" checked>Loja</label>
       <label><input type="radio" name="origem" value="E-mail">E-mail</label>
@@ -109,7 +112,10 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
       <label><input type="radio" name="status" value="Aguardando GMUD">Aguardando GMUD</label>
       <label><input type="radio" name="status" value="Aguardando chamado">Aguardando chamado</label>
       <label><input type="radio" name="status" value="Finalizado">Finalizado</label>
-      <label><input type="radio" name="status" value="Finalizado – aguardando chamado">Finalizado – aguardando chamado</label></div></div>
+      <label><input type="radio" name="status" value="Finalizado – aguardando chamado">Finalizado – aguardando chamado</label>
+      <label><input type="radio" name="status" value="Atendimento com o bot">Atendimento com o bot</label>
+      <label><input type="radio" name="status" value="Atendimento com outro atendente">Atendimento com outro atendente</label></div></div>
+    <div class="f w2" id="boxAtend" hidden><label for="atendente">Atendente com o aluno *</label><input id="atendente" placeholder="Nome do atendente"></div>
     <div class="actions">
       <button class="btn" type="submit" id="salvar">Registrar caso</button>
       <button class="btn ghost" type="button" id="cancelar" hidden>Cancelar edição</button>
@@ -118,8 +124,8 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
   </form>
 
   <div class="bar">
-    <div class="f grow"><label for="busca">Buscar</label><input id="busca" type="search" placeholder="Chamado, título, aluno ou matrícula"></div>
-    <div class="f"><label for="fStatus">Status</label><select id="fStatus"><option value="">Todos</option><option>Em andamento</option><option>Aguardando GMUD</option><option>Aguardando chamado</option><option>Finalizado</option><option>Finalizado – aguardando chamado</option></select></div>
+    <div class="f grow"><label for="busca">Buscar</label><input id="busca" type="search" placeholder="Chamado, título, aluno, matrícula, e-mail ou telefone"></div>
+    <div class="f"><label for="fStatus">Status</label><select id="fStatus"><option value="">Todos</option><option>Em andamento</option><option>Aguardando GMUD</option><option>Aguardando chamado</option><option>Finalizado</option><option>Finalizado – aguardando chamado</option><option>Atendimento com o bot</option><option>Atendimento com outro atendente</option></select></div>
     <div class="f"><label for="fOrigem">Origem</label><select id="fOrigem"><option value="">Todas</option><option>Loja</option><option>E-mail</option><option>Fila</option></select></div>
   </div>
   <div id="lista"></div>
@@ -149,6 +155,8 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
         <div><div class="num" id="tGmud">0</div><span>aguardando GMUD</span></div>
         <div><div class="num" id="tCham">0</div><span>aguardando chamado</span></div>
         <div><div class="num" id="tFac">0</div><span>finalizados, aguardando chamado</span></div>
+        <div><div class="num" id="tBot">0</div><span>com o bot</span></div>
+        <div><div class="num" id="tAtd">0</div><span>com outro atendente</span></div>
       </div>
     </div>
     <div class="side">
@@ -156,7 +164,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
       <div id="origens"></div>
       <h2 style="margin-top:10px">Status por origem</h2><p class="al">O percentual à direita é o de casos finalizados.</p>
       <div id="mix"></div>
-      <div class="legend"><span><i style="background:var(--mint);border:1px solid var(--ink)"></i>Finalizado</span><span><i style="background:var(--ink)"></i>Em andamento</span><span><i style="background:var(--gmud)"></i>Aguardando GMUD</span><span><i style="background:var(--cham)"></i>Aguardando chamado</span><span><i style="background:var(--fac)"></i>Finalizado – aguardando chamado</span></div>
+      <div class="legend"><span><i style="background:var(--mint);border:1px solid var(--ink)"></i>Finalizado</span><span><i style="background:var(--ink)"></i>Em andamento</span><span><i style="background:var(--gmud)"></i>Aguardando GMUD</span><span><i style="background:var(--cham)"></i>Aguardando chamado</span><span><i style="background:var(--fac)"></i>Finalizado – aguardando chamado</span><span><i style="background:var(--bot)"></i>Atendimento com o bot</span><span><i style="background:var(--atd)"></i>Atendimento com outro atendente</span></div>
     </div>
   </div>
   <h2 style="margin:32px 0 10px">Casos do mês</h2>
@@ -200,7 +208,7 @@ const msg=(t,err)=>{const m=$('#msg');m.textContent=t;m.className='msg'+(err?' e
 /* armazenamento */
 function loadLocal(){try{casos=JSON.parse(localStorage.getItem('casos')||'[]')}catch(e){casos=[]}render();renderRel()}
 function saveLocal(){try{localStorage.setItem('casos',JSON.stringify(casos))}catch(e){}}
-const MAP={numero:'numero',dataChamado:'data_chamado',titulo:'titulo',aluno:'aluno',matricula:'matricula',dataInicio:'data_inicio',origem:'origem',status:'status',dataFim:'data_fim',dataFimAluno:'data_fim_aluno',criadoEm:'criado_em',atualizadoEm:'atualizado_em'};
+const MAP={numero:'numero',dataChamado:'data_chamado',titulo:'titulo',aluno:'aluno',matricula:'matricula',email:'email',telefone:'telefone',atendente:'atendente',dataInicio:'data_inicio',origem:'origem',status:'status',dataFim:'data_fim',dataFimAluno:'data_fim_aluno',criadoEm:'criado_em',atualizadoEm:'atualizado_em'};
 const toRow=(o,id)=>{const r={id};for(const k in MAP)r[MAP[k]]=o[k]??'';return r};
 const fromRow=r=>{const o={id:r.id};for(const k in MAP)o[k]=r[MAP[k]]??'';return o};
 async function carregar(){
@@ -231,13 +239,14 @@ if(!/^https:\/\//.test(SUPABASE_URL)||!window.supabase){
 /* formulário */
 $('#form').addEventListener('submit',async ev=>{
   ev.preventDefault();
-  const numero=$('#numero').value.trim(),titulo=$('#titulo').value.trim(),data=$('#data').value,aluno=$('#aluno').value.trim(),matricula=$('#matricula').value.trim();
+  const numero=$('#numero').value.trim(),titulo=$('#titulo').value.trim(),data=$('#data').value,aluno=$('#aluno').value.trim(),matricula=$('#matricula').value.trim(),email=$('#email').value.trim(),telefone=$('#telefone').value.trim(),atendente=$('#atendente').value.trim();
   if(!titulo||!data||!aluno||!matricula){msg('Preencha título, data, aluno e matrícula.',true);return}
+  if(radio('status')==='Atendimento com outro atendente'&&!atendente){msg('Informe o atendente que está com o aluno.',true);$('#atendente').focus();return}
   const dup=numero&&casos.find(c=>String(c.numero||'').toLowerCase()===numero.toLowerCase()&&c.id!==editId);
   if(dup){msg('Já existe um caso com o chamado '+numero+'.',true);return}
   const status=radio('status'),antigo=casos.find(c=>c.id===editId);
   const dataChamado=numero?($('#dataCham').value||hoje()):'';
-  const obj={numero,dataChamado,titulo,aluno,matricula,dataInicio:data,origem:radio('origem'),status,
+  const obj={numero,dataChamado,titulo,aluno,matricula,email,telefone,atendente:radio('status')==='Atendimento com outro atendente'?atendente:'',dataInicio:data,origem:radio('origem'),status,
     dataFim:status==='Finalizado'?(antigo&&antigo.dataFim)||hoje():'',
     dataFimAluno:status==='Finalizado – aguardando chamado'?(antigo&&antigo.dataFimAluno)||hoje():(status==='Finalizado'&&antigo&&antigo.dataFimAluno)||'',
     criadoEm:antigo?antigo.criadoEm:new Date().toISOString(),atualizadoEm:new Date().toISOString()};
@@ -246,30 +255,32 @@ $('#form').addEventListener('submit',async ev=>{
   catch(e){msg(e&&e.code==='quota_exceeded'?'Limite de armazenamento atingido.':'Não foi possível salvar. Tente de novo.',true)}
   $('#salvar').disabled=false;
 });
-function limpar(){editId=null;$('#numero').value='';$('#titulo').value='';$('#dataCham').value='';$('#dataCham').disabled=true;$('#aluno').value='';$('#matricula').value='';$('#data').value=hoje();setRadio('origem','Loja');setRadio('status','Em andamento');
+function limpar(){editId=null;$('#numero').value='';$('#titulo').value='';$('#dataCham').value='';$('#dataCham').disabled=true;$('#aluno').value='';$('#matricula').value='';$('#email').value='';$('#telefone').value='';$('#atendente').value='';$('#boxAtend').hidden=true;$('#data').value=hoje();setRadio('origem','Loja');setRadio('status','Em andamento');
   $('#salvar').textContent='Registrar caso';$('#cancelar').hidden=true}
 $('#cancelar').addEventListener('click',()=>{limpar();msg('')});
+function syncAtend(){$('#boxAtend').hidden=radio('status')!=='Atendimento com outro atendente'}
+for(const x of document.querySelectorAll('input[name=status]'))x.addEventListener('change',()=>{syncAtend();if(!$('#boxAtend').hidden)$('#atendente').focus()});
 $('#numero').addEventListener('input',()=>{const tem=!!$('#numero').value.trim();$('#dataCham').disabled=!tem;if(tem&&!$('#dataCham').value)$('#dataCham').value=hoje();if(!tem)$('#dataCham').value=''});
 
 /* lista */
 for(const id of ['#busca','#fStatus','#fOrigem'])$(id).addEventListener('input',render);
 const ordenar=a=>[...a].sort((x,y)=>(y.dataInicio||'').localeCompare(x.dataInicio||'')||(y.criadoEm||'').localeCompare(x.criadoEm||''));
-const PC={'Finalizado':'fin','Em andamento':'and','Aguardando GMUD':'gmud','Aguardando chamado':'cham','Finalizado – aguardando chamado':'fac'};
+const PC={'Finalizado':'fin','Em andamento':'and','Aguardando GMUD':'gmud','Aguardando chamado':'cham','Finalizado – aguardando chamado':'fac','Atendimento com o bot':'bot','Atendimento com outro atendente':'atd'};
 const pill=s=>'<span class="pill '+(PC[s]||'and')+'">'+esc(s)+'</span>';
 function tabela(lista,ops){
   return '<div class="scroll"><table class="stack"><thead><tr><th>Chamado</th><th>Título</th><th>Aluno</th><th>Matrícula</th><th>Início</th><th>Origem</th><th>Status</th>'+(ops?'<th></th>':'')+'</tr></thead><tbody>'+
-  lista.map(c=>'<tr><td class="n">'+(c.numero?esc(c.numero):'<span class="pill sem">sem chamado</span>')+(c.dataChamado?'<span class="al">aberto em '+esc(br(c.dataChamado))+'</span>':'')+'</td><td>'+esc(c.titulo)+'</td><td>'+esc(c.aluno)+'</td><td class="d">'+esc(c.matricula)+'</td><td class="d">'+esc(br(c.dataInicio))+'</td><td><span class="pill o">'+esc(c.origem)+'</span></td><td>'+pill(c.status)+(c.dataFim?'<span class="al">em '+esc(br(c.dataFim))+'</span>':c.dataFimAluno?'<span class="al">com o aluno em '+esc(br(c.dataFimAluno))+'</span>':'')+'</td>'+
+  lista.map(c=>'<tr><td class="n">'+(c.numero?esc(c.numero):'<span class="pill sem">sem chamado</span>')+(c.dataChamado?'<span class="al">aberto em '+esc(br(c.dataChamado))+'</span>':'')+'</td><td>'+esc(c.titulo)+'</td><td>'+esc(c.aluno)+(c.email?'<span class="al">'+esc(c.email)+'</span>':'')+(c.telefone?'<span class="al">'+esc(c.telefone)+'</span>':'')+'</td><td class="d">'+esc(c.matricula)+'</td><td class="d">'+esc(br(c.dataInicio))+'</td><td><span class="pill o">'+esc(c.origem)+'</span></td><td>'+pill(c.status)+(c.atendente&&c.status==='Atendimento com outro atendente'?'<span class="al">com '+esc(c.atendente)+'</span>':'')+(c.dataFim?'<span class="al">em '+esc(br(c.dataFim))+'</span>':c.dataFimAluno?'<span class="al">com o aluno em '+esc(br(c.dataFimAluno))+'</span>':'')+'</td>'+
   (ops?'<td><div class="ops"><button class="btn sm ghost" data-a="tog" data-id="'+esc(c.id)+'">'+(c.status==='Finalizado'?'Reabrir':'Finalizar')+'</button><button class="btn sm ghost" data-a="ed" data-id="'+esc(c.id)+'">Editar</button><button class="btn sm del" data-a="del" data-id="'+esc(c.id)+'">Excluir</button></div></td>':'')+'</tr>').join('')+'</tbody></table></div>'}
 function render(){
   const q=$('#busca').value.trim().toLowerCase(),fs=$('#fStatus').value,fo=$('#fOrigem').value;
-  const l=ordenar(casos.filter(c=>(!fs||c.status===fs)&&(!fo||c.origem===fo)&&(!q||String(c.numero).toLowerCase().includes(q)||String(c.titulo).toLowerCase().includes(q)||String(c.aluno||'').toLowerCase().includes(q)||String(c.matricula||'').toLowerCase().includes(q))));
+  const l=ordenar(casos.filter(c=>(!fs||c.status===fs)&&(!fo||c.origem===fo)&&(!q||String(c.numero).toLowerCase().includes(q)||String(c.titulo).toLowerCase().includes(q)||String(c.aluno||'').toLowerCase().includes(q)||String(c.matricula||'').toLowerCase().includes(q)||String(c.email||'').toLowerCase().includes(q)||String(c.telefone||'').replace(/\D/g,'').includes(q.replace(/\D/g,'')||'§')||String(c.atendente||'').toLowerCase().includes(q))));
   $('#lista').innerHTML=casos.length?(l.length?tabela(l,true):'<div class="empty">Nenhum caso com esses filtros.</div>'):'<div class="empty">Nenhum caso registrado ainda. Use o formulário acima para cadastrar o primeiro.</div>';
   const ab=casos.filter(c=>c.status!=='Finalizado').length;
   $('#count').textContent=casos.length?l.length+' de '+casos.length+' casos · '+ab+' em aberto':'';
 }
 $('#lista').addEventListener('click',async ev=>{
   const b=ev.target.closest('button[data-a]');if(!b)return;const c=casos.find(x=>x.id===b.dataset.id);if(!c)return;
-  if(b.dataset.a==='ed'){editId=c.id;$('#numero').value=c.numero;$('#titulo').value=c.titulo;$('#dataCham').value=c.dataChamado||'';$('#dataCham').disabled=!c.numero;$('#aluno').value=c.aluno||'';$('#matricula').value=c.matricula||'';$('#data').value=c.dataInicio;setRadio('origem',c.origem);setRadio('status',c.status);
+  if(b.dataset.a==='ed'){editId=c.id;$('#numero').value=c.numero;$('#titulo').value=c.titulo;$('#dataCham').value=c.dataChamado||'';$('#dataCham').disabled=!c.numero;$('#aluno').value=c.aluno||'';$('#matricula').value=c.matricula||'';$('#email').value=c.email||'';$('#telefone').value=c.telefone||'';$('#atendente').value=c.atendente||'';$('#data').value=c.dataInicio;setRadio('origem',c.origem);setRadio('status',c.status);syncAtend();
     $('#salvar').textContent='Salvar alterações';$('#cancelar').hidden=false;msg('Editando o caso de '+(c.aluno||c.titulo)+'.');$('#numero').focus();window.scrollTo({top:0,behavior:'smooth'})}
   if(b.dataset.a==='tog'){const {id,...rest}=c;const fin=c.status!=='Finalizado';b.disabled=true;
     try{await salvar(id,{...rest,status:fin?'Finalizado':'Em andamento',dataFim:fin?hoje():'',atualizadoEm:new Date().toISOString()})}catch(e){msg('Não foi possível atualizar.',true)}b.disabled=false}
@@ -286,16 +297,16 @@ function renderRel(){
   $('#mesNome').textContent=m?MESES[+m.slice(5,7)-1]+' de '+m.slice(0,4):'Escolha um mês';
   const fin=l.filter(c=>c.status==='Finalizado').length;
   const ct=st=>l.filter(c=>c.status===st).length;
-  $('#tot').textContent=l.length;$('#tFin').textContent=fin;$('#tAnd').textContent=ct('Em andamento');$('#tGmud').textContent=ct('Aguardando GMUD');$('#tCham').textContent=ct('Aguardando chamado');$('#tFac').textContent=ct('Finalizado – aguardando chamado');
+  $('#tot').textContent=l.length;$('#tFin').textContent=fin;$('#tAnd').textContent=ct('Em andamento');$('#tGmud').textContent=ct('Aguardando GMUD');$('#tCham').textContent=ct('Aguardando chamado');$('#tFac').textContent=ct('Finalizado – aguardando chamado');$('#tBot').textContent=ct('Atendimento com o bot');$('#tAtd').textContent=ct('Atendimento com outro atendente');
   const max=Math.max(1,...ORIG.map(o=>l.filter(c=>c.origem===o).length));
   $('#origens').innerHTML=ORIG.map(o=>{const n=l.filter(c=>c.origem===o).length;return '<div class="row"><span>'+o+'</span><div class="track"><i style="width:'+(n/max*100)+'%"></i></div><b>'+n+'</b></div>'}).join('');
   $('#mix').innerHTML=ORIG.map(o=>{const t=l.filter(c=>c.origem===o),f=t.filter(c=>c.status==='Finalizado').length,pf=t.length?f/t.length*100:0;
-    return '<div class="row"><span>'+o+'</span><div class="stackbar">'+(t.length?[['Finalizado','var(--mint)'],['Em andamento','var(--ink)'],['Aguardando GMUD','var(--gmud)'],['Aguardando chamado','var(--cham)'],['Finalizado – aguardando chamado','var(--fac)']].map(([st,cor])=>'<i style="width:'+(t.filter(c=>c.status===st).length/t.length*100)+'%;background:'+cor+'"></i>').join(''):'')+'</div><b>'+(t.length?Math.round(pf)+'%':'–')+'</b></div>'}).join('');
+    return '<div class="row"><span>'+o+'</span><div class="stackbar">'+(t.length?[['Finalizado','var(--mint)'],['Em andamento','var(--ink)'],['Aguardando GMUD','var(--gmud)'],['Aguardando chamado','var(--cham)'],['Finalizado – aguardando chamado','var(--fac)'],['Atendimento com o bot','var(--bot)'],['Atendimento com outro atendente','var(--atd)']].map(([st,cor])=>'<i style="width:'+(t.filter(c=>c.status===st).length/t.length*100)+'%;background:'+cor+'"></i>').join(''):'')+'</div><b>'+(t.length?Math.round(pf)+'%':'–')+'</b></div>'}).join('');
   $('#listaRel').innerHTML=l.length?tabela(l,false):'<div class="empty">Nenhum caso iniciado neste mês.</div>';
 }
 function csv(l){
   l=l||doMes();const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  return '﻿'+['Chamado;Chamado aberto em;Título;Aluno;Matrícula;Data de início;Origem;Status;Finalizado com o aluno em;Finalizado em',...l.map(c=>[c.numero,br(c.dataChamado),c.titulo,c.aluno,c.matricula,br(c.dataInicio),c.origem,c.status,br(c.dataFimAluno),br(c.dataFim)].map(q).join(';'))].join('\r\n')}
+  return '﻿'+['Chamado;Chamado aberto em;Título;Aluno;Matrícula;E-mail;Telefone;Data de início;Origem;Status;Atendente;Finalizado com o aluno em;Finalizado em',...l.map(c=>[c.numero,br(c.dataChamado),c.titulo,c.aluno,c.matricula,c.email,c.telefone,br(c.dataInicio),c.origem,c.status,c.atendente,br(c.dataFimAluno),br(c.dataFim)].map(q).join(';'))].join('\r\n')}
 const rel=(t,err)=>{const m=$('#msgRel');m.textContent=t;m.className='msg'+(err?' err':'')};
 const dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}};
 $('#baixar').addEventListener('click',async()=>{
@@ -305,7 +316,7 @@ $('#baixar').addEventListener('click',async()=>{
 $('#copiar').addEventListener('click',async()=>{
   const t=tsv(doMes());
   try{await navigator.clipboard.writeText(t);rel('Tabela copiada — cole no Excel.')}catch(e){rel('Não foi possível copiar.',true)}});
-function tsv(l){return ['Chamado\tChamado aberto em\tTítulo\tAluno\tMatrícula\tData de início\tOrigem\tStatus\tFinalizado com o aluno em\tFinalizado em',...l.map(c=>[c.numero,br(c.dataChamado),c.titulo,c.aluno,c.matricula,br(c.dataInicio),c.origem,c.status,br(c.dataFimAluno),br(c.dataFim)].map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n')}
+function tsv(l){return ['Chamado\tChamado aberto em\tTítulo\tAluno\tMatrícula\tE-mail\tTelefone\tData de início\tOrigem\tStatus\tAtendente\tFinalizado com o aluno em\tFinalizado em',...l.map(c=>[c.numero,br(c.dataChamado),c.titulo,c.aluno,c.matricula,c.email,c.telefone,br(c.dataInicio),c.origem,c.status,c.atendente,br(c.dataFimAluno),br(c.dataFim)].map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n')}
 const tm=(t,err)=>{const m=$('#msgTools');m.textContent=t;m.className='msg'+(err?' err':'')};
 $('#baixarTudo').addEventListener('click',async()=>{
   if(!casos.length){tm('Não há casos para baixar.',true);return}
