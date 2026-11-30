@@ -30,6 +30,13 @@ form.card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;pa
 .f{display:grid;gap:6px;align-content:start}.f.w2{grid-column:span 2}.f.w4{grid-column:1/-1}
 label,.lbl{font-size:13px;font-weight:600;color:var(--mut)}
 input:disabled{opacity:.5}
+textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;resize:vertical;min-height:80px}textarea:focus-visible{outline:3px solid #FFC629;outline-offset:2px}
+.lk{appearance:none;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.lk:hover{text-decoration-color:currentColor}
+dialog.det{max-width:640px;width:calc(100% - 32px)}.dethead{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:12px}.dethead h2{font-size:24px}
+.det dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 14px;margin:0 0 16px;font-size:15px}.det dt{color:var(--mut);font-size:13px;font-weight:600;padding-top:2px}.det dd{margin:0;overflow-wrap:anywhere}
+.solbox{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 16px;font-size:15px}
+.det .f{margin-bottom:12px}
+@media(max-width:600px){.det dl{grid-template-columns:minmax(0,1fr);gap:2px}.det dd{margin-bottom:8px}}
 input,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #FFC629;outline-offset:2px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
@@ -54,7 +61,7 @@ td.d{white-space:nowrap}
 td .pill{line-height:1.3}td .pill.bot,td .pill.atd,td .pill.fac{white-space:normal;max-width:12em}.al{white-space:nowrap}.pill.o{background:var(--soft);border:1px solid var(--line)}
 .ops{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}td .ops{flex-wrap:nowrap}
 .empty{padding:40px 16px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
-.scroll{overflow-x:auto}.count{font-size:14px;color:var(--mut);margin:8px 0 0}
+.scroll{overflow-x:auto}.views{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}.views button{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}.views button b{display:inline-block;min-width:1.6em;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--soft);font-size:13px}.views button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.views button[aria-selected=true] b{background:#FFC629;color:#1D1934}.count{font-size:14px;color:var(--mut);margin:8px 0 0}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:20px}
 .hero .big{background:var(--field);color:var(--mintink);padding:28px}
 .big .num{font-size:clamp(56px,10vw,96px)}
@@ -103,6 +110,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
     <div class="f"><label for="matricula">Matrícula *</label><input id="matricula" required inputmode="numeric" placeholder="Ex.: 1234567"></div>
     <div class="f w2"><label for="email">E-mail do aluno</label><input id="email" type="email" inputmode="email" placeholder="Opcional"></div>
     <div class="f w2"><label for="telefone">Telefone do aluno</label><input id="telefone" type="tel" inputmode="tel" placeholder="Opcional — (47) 99999-9999"></div>
+    <div class="f w4"><label for="solicitacao">Solicitação</label><textarea id="solicitacao" rows="3" placeholder="Opcional — o que o aluno pediu e o que já foi feito"></textarea></div>
     <div class="f w2"><span class="lbl">Origem *</span><div class="seg" id="origem">
       <label><input type="radio" name="origem" value="Loja" checked>Loja</label>
       <label><input type="radio" name="origem" value="E-mail">E-mail</label>
@@ -129,6 +137,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
     <div class="f"><label for="fStatus">Status</label><select id="fStatus"><option value="">Todos</option><option>Em andamento</option><option>Aguardando GMUD</option><option>Aguardando chamado</option><option>Finalizado</option><option>Finalizado – aguardando chamado</option><option>Atendimento com o bot</option><option>Atendimento com outro atendente</option></select></div>
     <div class="f"><label for="fOrigem">Origem</label><select id="fOrigem"><option value="">Todas</option><option>Loja</option><option>E-mail</option><option>Fila</option></select></div>
   </div>
+  <div class="views" role="tablist" aria-label="Lista de casos"><button type="button" role="tab" data-v="aberto" aria-selected="true">Em aberto <b id="nAb">0</b></button><button type="button" role="tab" data-v="fin" aria-selected="false">Finalizados <b id="nFin">0</b></button></div>
   <div id="lista"></div>
   <p class="count" id="count"></p>
   <div class="tools">
@@ -175,6 +184,12 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 
 <dialog id="dlgAll"><h2>Apagar todos os casos?</h2><p id="dlgAllTxt"></p><p style="font-size:14px">Para confirmar, digite <b>APAGAR</b>:</p><input id="confAll" autocomplete="off">
   <div class="actions" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="allNao">Cancelar</button><button class="btn del" id="allSim" disabled>Apagar tudo</button></div></dialog>
+<dialog id="det" class="det" aria-labelledby="detTit"><div class="dethead"><div><div class="lbl" id="detSub"></div><h2 id="detTit"></h2></div><button type="button" class="btn sm ghost" id="detX">Fechar</button></div>
+  <dl id="detInfo"></dl>
+  <div class="lbl" style="margin-bottom:6px">Solicitação</div><p class="solbox" id="detSol"></p>
+  <div class="f"><label for="detStatus">Status</label><select id="detStatus"></select></div>
+  <div class="f" id="detAtdBox" hidden><label for="detAtd">Atendente com o aluno *</label><input id="detAtd" placeholder="Nome do atendente"></div>
+  <div class="actions"><button type="button" class="btn" id="detSalvar">Salvar status</button><button type="button" class="btn ghost" id="detEditar">Editar todas as informações</button><span class="msg" id="detMsg" role="status"></span></div></dialog>
 <dialog id="dlg"><h2>Excluir caso?</h2><p id="dlgTxt"></p>
   <div class="actions" style="justify-content:flex-end"><button class="btn ghost" id="dlgNao">Cancelar</button><button class="btn del" id="dlgSim">Excluir</button></div></dialog>
 
@@ -209,7 +224,7 @@ const msg=(t,err)=>{const m=$('#msg');m.textContent=t;m.className='msg'+(err?' e
 /* armazenamento */
 function loadLocal(){try{casos=JSON.parse(localStorage.getItem('casos')||'[]')}catch(e){casos=[]}render();renderRel()}
 function saveLocal(){try{localStorage.setItem('casos',JSON.stringify(casos))}catch(e){}}
-const MAP={numero:'numero',dataChamado:'data_chamado',titulo:'titulo',aluno:'aluno',matricula:'matricula',email:'email',telefone:'telefone',atendente:'atendente',nomeLoja:'nome_loja',dataComentario:'data_comentario',dataInicio:'data_inicio',origem:'origem',status:'status',dataFim:'data_fim',dataFimAluno:'data_fim_aluno',criadoEm:'criado_em',atualizadoEm:'atualizado_em'};
+const MAP={numero:'numero',dataChamado:'data_chamado',titulo:'titulo',aluno:'aluno',matricula:'matricula',email:'email',telefone:'telefone',atendente:'atendente',nomeLoja:'nome_loja',dataComentario:'data_comentario',solicitacao:'solicitacao',dataInicio:'data_inicio',origem:'origem',status:'status',dataFim:'data_fim',dataFimAluno:'data_fim_aluno',criadoEm:'criado_em',atualizadoEm:'atualizado_em'};
 const toRow=(o,id)=>{const r={id};for(const k in MAP)r[MAP[k]]=o[k]??'';return r};
 const fromRow=r=>{const o={id:r.id};for(const k in MAP)o[k]=r[MAP[k]]??'';return o};
 async function carregar(){
@@ -247,7 +262,7 @@ $('#form').addEventListener('submit',async ev=>{
   if(dup){msg('Já existe um caso com o chamado '+numero+'.',true);return}
   const status=radio('status'),antigo=casos.find(c=>c.id===editId);
   const dataChamado=numero?($('#dataCham').value||hoje()):'';
-  const obj={numero,dataChamado,titulo,aluno,matricula,email,telefone,nomeLoja:loja?$('#nomeLoja').value.trim():'',dataComentario:loja?$('#dataComent').value:'',atendente:radio('status')==='Atendimento com outro atendente'?atendente:'',dataInicio:data,origem:radio('origem'),status,
+  const obj={numero,dataChamado,solicitacao:$('#solicitacao').value.trim(),titulo,aluno,matricula,email,telefone,nomeLoja:loja?$('#nomeLoja').value.trim():'',dataComentario:loja?$('#dataComent').value:'',atendente:radio('status')==='Atendimento com outro atendente'?atendente:'',dataInicio:data,origem:radio('origem'),status,
     dataFim:status==='Finalizado'?(antigo&&antigo.dataFim)||hoje():'',
     dataFimAluno:status==='Finalizado – aguardando chamado'?(antigo&&antigo.dataFimAluno)||hoje():(status==='Finalizado'&&antigo&&antigo.dataFimAluno)||'',
     criadoEm:antigo?antigo.criadoEm:new Date().toISOString(),atualizadoEm:new Date().toISOString()};
@@ -256,7 +271,7 @@ $('#form').addEventListener('submit',async ev=>{
   catch(e){msg(e&&e.code==='quota_exceeded'?'Limite de armazenamento atingido.':'Não foi possível salvar. Tente de novo.',true)}
   $('#salvar').disabled=false;
 });
-function limpar(){editId=null;$('#numero').value='';$('#titulo').value='';$('#dataCham').value='';$('#dataCham').disabled=true;$('#aluno').value='';$('#matricula').value='';$('#email').value='';$('#telefone').value='';$('#atendente').value='';$('#boxAtend').hidden=true;$('#data').value=hoje();setRadio('origem','Loja');$('#nomeLoja').value='';$('#dataComent').value='';syncLoja();setRadio('status','Em andamento');
+function limpar(){editId=null;$('#numero').value='';$('#titulo').value='';$('#dataCham').value='';$('#dataCham').disabled=true;$('#aluno').value='';$('#matricula').value='';$('#email').value='';$('#telefone').value='';$('#solicitacao').value='';$('#atendente').value='';$('#boxAtend').hidden=true;$('#data').value=hoje();setRadio('origem','Loja');$('#nomeLoja').value='';$('#dataComent').value='';syncLoja();setRadio('status','Em andamento');
   $('#salvar').textContent='Registrar caso';$('#cancelar').hidden=true}
 $('#cancelar').addEventListener('click',()=>{limpar();msg('')});
 function syncLoja(){$('#boxLoja').hidden=radio('origem')!=='Loja'}
@@ -272,23 +287,64 @@ const PC={'Finalizado':'fin','Em andamento':'and','Aguardando GMUD':'gmud','Agua
 const pill=s=>'<span class="pill '+(PC[s]||'and')+'">'+esc(s)+'</span>';
 function tabela(lista,ops){
   return '<div class="scroll"><table class="stack"><thead><tr><th>Chamado</th><th>Título</th><th>Aluno</th><th>Matrícula</th><th>Início</th><th>Origem</th><th>Status</th>'+(ops?'<th></th>':'')+'</tr></thead><tbody>'+
-  lista.map(c=>'<tr><td class="n">'+(c.numero?esc(c.numero):'<span class="pill sem">sem chamado</span>')+(c.dataChamado?'<span class="al">aberto em '+esc(br(c.dataChamado))+'</span>':'')+'</td><td>'+esc(c.titulo)+'</td><td>'+esc(c.aluno)+(c.email?'<span class="al">'+esc(c.email)+'</span>':'')+(c.telefone?'<span class="al">'+esc(c.telefone)+'</span>':'')+'</td><td class="d">'+esc(c.matricula)+'</td><td class="d">'+esc(br(c.dataInicio))+'</td><td><span class="pill o">'+esc(c.origem)+'</span>'+(c.origem==='Loja'&&c.nomeLoja?'<span class="al">'+esc(c.nomeLoja)+'</span>':'')+(c.origem==='Loja'&&c.dataComentario?'<span class="al">comentou em '+esc(br(c.dataComentario))+'</span>':'')+'</td><td>'+pill(c.status)+(c.atendente&&c.status==='Atendimento com outro atendente'?'<span class="al">com '+esc(c.atendente)+'</span>':'')+(c.dataFim?'<span class="al">em '+esc(br(c.dataFim))+'</span>':c.dataFimAluno?'<span class="al">com o aluno em '+esc(br(c.dataFimAluno))+'</span>':'')+'</td>'+
+  lista.map(c=>'<tr><td class="n">'+(c.numero?esc(c.numero):'<span class="pill sem">sem chamado</span>')+(c.dataChamado?'<span class="al">aberto em '+esc(br(c.dataChamado))+'</span>':'')+'</td><td><button type="button" class="lk" data-a="ver" data-id="'+esc(c.id)+'" title="Ver detalhes">'+esc(c.titulo)+'</button></td><td>'+esc(c.aluno)+(c.email?'<span class="al">'+esc(c.email)+'</span>':'')+(c.telefone?'<span class="al">'+esc(c.telefone)+'</span>':'')+'</td><td class="d">'+esc(c.matricula)+'</td><td class="d">'+esc(br(c.dataInicio))+'</td><td><span class="pill o">'+esc(c.origem)+'</span>'+(c.origem==='Loja'&&c.nomeLoja?'<span class="al">'+esc(c.nomeLoja)+'</span>':'')+(c.origem==='Loja'&&c.dataComentario?'<span class="al">comentou em '+esc(br(c.dataComentario))+'</span>':'')+'</td><td>'+pill(c.status)+(c.atendente&&c.status==='Atendimento com outro atendente'?'<span class="al">com '+esc(c.atendente)+'</span>':'')+(c.dataFim?'<span class="al">em '+esc(br(c.dataFim))+'</span>':c.dataFimAluno?'<span class="al">com o aluno em '+esc(br(c.dataFimAluno))+'</span>':'')+'</td>'+
   (ops?'<td><div class="ops"><button class="btn sm ghost" data-a="tog" data-id="'+esc(c.id)+'">'+(c.status==='Finalizado'?'Reabrir':'Finalizar')+'</button><button class="btn sm ghost" data-a="ed" data-id="'+esc(c.id)+'">Editar</button><button class="btn sm del" data-a="del" data-id="'+esc(c.id)+'">Excluir</button></div></td>':'')+'</tr>').join('')+'</tbody></table></div>'}
+let vista='aberto';
+const isFin=c=>c.status==='Finalizado';
+for(const b of document.querySelectorAll('.views button'))b.addEventListener('click',()=>{vista=b.dataset.v;if(vista==='aberto'&&$('#fStatus').value==='Finalizado')$('#fStatus').value='';render()});
+$('#fStatus').addEventListener('change',()=>{const v=$('#fStatus').value;if(v==='Finalizado')vista='fin';else if(v)vista='aberto';render()});
 function render(){
+  for(const b of document.querySelectorAll('.views button'))b.setAttribute('aria-selected',b.dataset.v===vista);
   const q=$('#busca').value.trim().toLowerCase(),fs=$('#fStatus').value,fo=$('#fOrigem').value;
-  const l=ordenar(casos.filter(c=>(!fs||c.status===fs)&&(!fo||c.origem===fo)&&(!q||String(c.numero).toLowerCase().includes(q)||String(c.titulo).toLowerCase().includes(q)||String(c.aluno||'').toLowerCase().includes(q)||String(c.matricula||'').toLowerCase().includes(q)||String(c.email||'').toLowerCase().includes(q)||String(c.telefone||'').replace(/\D/g,'').includes(q.replace(/\D/g,'')||'§')||String(c.atendente||'').toLowerCase().includes(q)||String(c.nomeLoja||'').toLowerCase().includes(q))));
-  $('#lista').innerHTML=casos.length?(l.length?tabela(l,true):'<div class="empty">Nenhum caso com esses filtros.</div>'):'<div class="empty">Nenhum caso registrado ainda. Use o formulário acima para cadastrar o primeiro.</div>';
+  const base=casos.filter(c=>vista==='fin'?isFin(c):!isFin(c));
+  $('#nAb').textContent=casos.filter(c=>!isFin(c)).length;$('#nFin').textContent=casos.filter(isFin).length;
+  const l=ordenar(base.filter(c=>(!fs||c.status===fs)&&(!fo||c.origem===fo)&&(!q||String(c.numero).toLowerCase().includes(q)||String(c.titulo).toLowerCase().includes(q)||String(c.aluno||'').toLowerCase().includes(q)||String(c.matricula||'').toLowerCase().includes(q)||String(c.email||'').toLowerCase().includes(q)||String(c.telefone||'').replace(/\D/g,'').includes(q.replace(/\D/g,'')||'§')||String(c.atendente||'').toLowerCase().includes(q)||String(c.nomeLoja||'').toLowerCase().includes(q))));
+  $('#lista').innerHTML=casos.length?(l.length?tabela(l,true):'<div class="empty">'+(base.length?'Nenhum caso com esses filtros.':vista==='fin'?'Nenhum caso finalizado ainda.':'Nenhum caso em aberto. Tudo finalizado!')+'</div>'):'<div class="empty">Nenhum caso registrado ainda. Use o formulário acima para cadastrar o primeiro.</div>';
   const ab=casos.filter(c=>c.status!=='Finalizado').length;
-  $('#count').textContent=casos.length?l.length+' de '+casos.length+' casos · '+ab+' em aberto':'';
+  $('#count').textContent=casos.length?(vista==='fin'?l.length+' de '+base.length+' finalizados':l.length+' de '+ab+' em aberto')+' · '+casos.length+' casos no total':'';
 }
 $('#lista').addEventListener('click',async ev=>{
   const b=ev.target.closest('button[data-a]');if(!b)return;const c=casos.find(x=>x.id===b.dataset.id);if(!c)return;
-  if(b.dataset.a==='ed'){editId=c.id;$('#numero').value=c.numero;$('#titulo').value=c.titulo;$('#dataCham').value=c.dataChamado||'';$('#dataCham').disabled=!c.numero;$('#aluno').value=c.aluno||'';$('#matricula').value=c.matricula||'';$('#email').value=c.email||'';$('#telefone').value=c.telefone||'';$('#atendente').value=c.atendente||'';$('#data').value=c.dataInicio;setRadio('origem',c.origem);$('#nomeLoja').value=c.nomeLoja||'';$('#dataComent').value=c.dataComentario||'';syncLoja();setRadio('status',c.status);syncAtend();
-    $('#salvar').textContent='Salvar alterações';$('#cancelar').hidden=false;msg('Editando o caso de '+(c.aluno||c.titulo)+'.');$('#numero').focus();window.scrollTo({top:0,behavior:'smooth'})}
+  if(b.dataset.a==='ed')editar(c);
+  if(b.dataset.a==='ver')detalhe(c);
   if(b.dataset.a==='tog'){const {id,...rest}=c;const fin=c.status!=='Finalizado';b.disabled=true;
-    try{await salvar(id,{...rest,status:fin?'Finalizado':'Em andamento',dataFim:fin?hoje():'',atualizadoEm:new Date().toISOString()})}catch(e){msg('Não foi possível atualizar.',true)}b.disabled=false}
+    try{await salvar(id,{...rest,status:fin?'Finalizado':'Em andamento',dataFim:fin?hoje():'',atualizadoEm:new Date().toISOString()});msg(fin?'Caso movido para Finalizados.':'Caso reaberto e de volta em Em aberto.')}catch(e){msg('Não foi possível atualizar.',true)}b.disabled=false}
   if(b.dataset.a==='del'){delId=c.id;$('#dlgTxt').textContent=(c.numero?'Chamado '+c.numero+' — ':'')+c.titulo+(c.aluno?' ('+c.aluno+')':'')+'. Essa ação não pode ser desfeita.';$('#dlg').showModal()}
 });
+
+const STS=['Em andamento','Aguardando GMUD','Aguardando chamado','Atendimento com o bot','Atendimento com outro atendente','Finalizado – aguardando chamado','Finalizado'];
+function editar(c){editId=c.id;$('#numero').value=c.numero;$('#titulo').value=c.titulo;$('#dataCham').value=c.dataChamado||'';$('#dataCham').disabled=!c.numero;$('#aluno').value=c.aluno||'';$('#matricula').value=c.matricula||'';$('#email').value=c.email||'';$('#telefone').value=c.telefone||'';$('#solicitacao').value=c.solicitacao||'';$('#atendente').value=c.atendente||'';$('#data').value=c.dataInicio;setRadio('origem',c.origem);$('#nomeLoja').value=c.nomeLoja||'';$('#dataComent').value=c.dataComentario||'';syncLoja();setRadio('status',c.status);syncAtend();
+    $('#salvar').textContent='Salvar alterações';$('#cancelar').hidden=false;msg('Editando o caso de '+(c.aluno||c.titulo)+'.');$('#numero').focus();window.scrollTo({top:0,behavior:'smooth'})}
+let detId=null;
+function detalhe(c){
+  detId=c.id;
+  $('#detSub').textContent=c.numero?'Chamado '+c.numero+(c.dataChamado?' · aberto em '+br(c.dataChamado):''):'Sem chamado';
+  $('#detTit').textContent=c.titulo||'';
+  const L=[['Aluno',c.aluno],['Matrícula',c.matricula],['E-mail',c.email],['Telefone',c.telefone],['Data de início',br(c.dataInicio)],['Origem',c.origem],
+    ['Nome na loja',c.origem==='Loja'?c.nomeLoja:''],['Data do comentário',c.origem==='Loja'?br(c.dataComentario):''],['Status atual',c.status],
+    ['Atendente',c.status==='Atendimento com outro atendente'?c.atendente:''],['Finalizado com o aluno em',br(c.dataFimAluno)],['Finalizado em',br(c.dataFim)]].filter(x=>x[1]);
+  $('#detInfo').innerHTML=L.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('');
+  $('#detSol').textContent=c.solicitacao||'Nenhuma solicitação descrita. Use "Editar todas as informações" para incluir.';
+  $('#detStatus').innerHTML=STS.map(x=>'<option'+(x===c.status?' selected':'')+'>'+esc(x)+'</option>').join('');
+  $('#detAtd').value=c.atendente||'';syncDetAtd();$('#detMsg').textContent='';$('#detMsg').className='msg';
+  $('#det').showModal();
+}
+function syncDetAtd(){$('#detAtdBox').hidden=$('#detStatus').value!=='Atendimento com outro atendente'}
+$('#detStatus').addEventListener('change',()=>{syncDetAtd();if(!$('#detAtdBox').hidden)$('#detAtd').focus()});
+$('#detX').addEventListener('click',()=>$('#det').close());
+$('#detEditar').addEventListener('click',()=>{const c=casos.find(x=>x.id===detId);$('#det').close();if(c)editar(c)});
+$('#detSalvar').addEventListener('click',async()=>{
+  const c=casos.find(x=>x.id===detId);if(!c)return;const st=$('#detStatus').value,at=$('#detAtd').value.trim(),dm=$('#detMsg');
+  if(st==='Atendimento com outro atendente'&&!at){dm.textContent='Informe o atendente.';dm.className='msg err';$('#detAtd').focus();return}
+  const {id,...rest}=c;
+  const novo={...rest,status:st,atendente:st==='Atendimento com outro atendente'?at:'',dataFim:st==='Finalizado'?(c.dataFim||hoje()):'',
+    dataFimAluno:st==='Finalizado – aguardando chamado'?(c.dataFimAluno||hoje()):(st==='Finalizado'?(c.dataFimAluno||''):''),atualizadoEm:new Date().toISOString()};
+  $('#detSalvar').disabled=true;
+  try{await salvar(id,novo);$('#det').close();msg(st==='Finalizado'?'Caso movido para Finalizados.':'Status atualizado para '+st+'.')}
+  catch(e){dm.textContent='Não foi possível salvar. Tente de novo.';dm.className='msg err'}
+  $('#detSalvar').disabled=false;
+});
+$('#listaRel').addEventListener('click',ev=>{const b=ev.target.closest('button[data-a=ver]');if(!b)return;const c=casos.find(x=>x.id===b.dataset.id);if(c)detalhe(c)});
 $('#dlgNao').addEventListener('click',()=>$('#dlg').close());
 $('#dlgSim').addEventListener('click',async()=>{$('#dlg').close();if(!delId)return;try{await remover(delId);msg('Caso excluído.')}catch(e){msg('Não foi possível excluir.',true)}delId=null});
 
@@ -309,7 +365,7 @@ function renderRel(){
 }
 function csv(l){
   l=l||doMes();const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  return '﻿'+['Chamado;Chamado aberto em;Título;Aluno;Matrícula;E-mail;Telefone;Data de início;Origem;Nome na loja;Data do comentário;Status;Atendente;Finalizado com o aluno em;Finalizado em',...l.map(c=>[c.numero,br(c.dataChamado),c.titulo,c.aluno,c.matricula,c.email,c.telefone,br(c.dataInicio),c.origem,c.nomeLoja,br(c.dataComentario),c.status,c.atendente,br(c.dataFimAluno),br(c.dataFim)].map(q).join(';'))].join('\r\n')}
+  return '﻿'+['Chamado;Chamado aberto em;Título;Aluno;Matrícula;E-mail;Telefone;Data de início;Origem;Nome na loja;Data do comentário;Status;Atendente;Finalizado com o aluno em;Finalizado em;Solicitação',...l.map(c=>[c.numero,br(c.dataChamado),c.titulo,c.aluno,c.matricula,c.email,c.telefone,br(c.dataInicio),c.origem,c.nomeLoja,br(c.dataComentario),c.status,c.atendente,br(c.dataFimAluno),br(c.dataFim),c.solicitacao].map(q).join(';'))].join('\r\n')}
 const rel=(t,err)=>{const m=$('#msgRel');m.textContent=t;m.className='msg'+(err?' err':'')};
 const dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}};
 $('#baixar').addEventListener('click',async()=>{
@@ -319,7 +375,7 @@ $('#baixar').addEventListener('click',async()=>{
 $('#copiar').addEventListener('click',async()=>{
   const t=tsv(doMes());
   try{await navigator.clipboard.writeText(t);rel('Tabela copiada — cole no Excel.')}catch(e){rel('Não foi possível copiar.',true)}});
-function tsv(l){return ['Chamado\tChamado aberto em\tTítulo\tAluno\tMatrícula\tE-mail\tTelefone\tData de início\tOrigem\tNome na loja\tData do comentário\tStatus\tAtendente\tFinalizado com o aluno em\tFinalizado em',...l.map(c=>[c.numero,br(c.dataChamado),c.titulo,c.aluno,c.matricula,c.email,c.telefone,br(c.dataInicio),c.origem,c.nomeLoja,br(c.dataComentario),c.status,c.atendente,br(c.dataFimAluno),br(c.dataFim)].map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n')}
+function tsv(l){return ['Chamado\tChamado aberto em\tTítulo\tAluno\tMatrícula\tE-mail\tTelefone\tData de início\tOrigem\tNome na loja\tData do comentário\tStatus\tAtendente\tFinalizado com o aluno em\tFinalizado em\tSolicitação',...l.map(c=>[c.numero,br(c.dataChamado),c.titulo,c.aluno,c.matricula,c.email,c.telefone,br(c.dataInicio),c.origem,c.nomeLoja,br(c.dataComentario),c.status,c.atendente,br(c.dataFimAluno),br(c.dataFim),c.solicitacao].map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n')}
 const tm=(t,err)=>{const m=$('#msgTools');m.textContent=t;m.className='msg'+(err?' err':'')};
 $('#baixarTudo').addEventListener('click',async()=>{
   if(!casos.length){tm('Não há casos para baixar.',true);return}
